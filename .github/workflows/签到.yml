@@ -33,7 +33,11 @@ jobs:
       - name: 安装依赖
         run: npm run install
         if: ${{ steps.cache-npm.outputs.cache-hit != 'true' }}
-
+      - name: 认证 gh CLI
+        run: gh auth login --with-token <<< "$GH_TOKEN"
+        env:
+          GH_TOKEN: ${{ secrets.PAT }}
+    
       - name: 执行签到
         run: npm run main
         env:
